@@ -1,0 +1,16 @@
+config {
+  type: "table",
+  schema: "raw_vault",
+  tags: ["link", "raw_vault"],
+  description: "Link between Flight and Airports"
+}
+
+-- Lineage: link_flight_airport derived from stg_flight_details
+
+SELECT
+  MD5(CONCAT(FlightID, OriginAirportCode, DestinationAirportCode)) AS LK_FlightAirport,
+  MD5(CONCAT(FlightID)) AS HK_FlightID,
+  MD5(CONCAT(OriginAirportCode)) AS HK_OriginAirport,
+  MD5(CONCAT(DestinationAirportCode)) AS HK_DestinationAirport,
+  CURRENT_TIMESTAMP() AS LoadDateTime
+FROM `raw_vault.stg_flight_details`

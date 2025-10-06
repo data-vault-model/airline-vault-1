@@ -1,0 +1,14 @@
+config {
+  type: "table",
+  schema: "raw_vault",
+  tags: ["staging", "raw_vault"],
+  description: "Staging for payment details"
+}
+
+SELECT
+  PaymentID,
+  PaymentMethod,
+  Amount,
+  TransactionDate,
+  Status
+FROM `gcp_hackathon.airindia_payment_dtls`

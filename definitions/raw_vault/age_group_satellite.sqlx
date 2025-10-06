@@ -1,0 +1,19 @@
+config {
+  type: "table",
+  schema: "raw_vault",
+  tags: ["satellite", "raw_vault"],
+  description: "Satellite for Age Group Details"
+}
+
+-- Lineage: age_group_satellite derived from stg_age_details
+
+SELECT
+  MD5(CONCAT(AgeGroupID)) AS HK_AgeGroupID,
+  lowerLimit,
+  UpperLimit,
+  MD5(
+    IFNULL(CAST(lowerLimit AS STRING), '') ||
+    IFNULL(CAST(UpperLimit AS STRING), '')
+  ) AS HashDiff,
+  CURRENT_TIMESTAMP() AS LastupdateDateTime
+FROM `raw_vault.stg_age_details`

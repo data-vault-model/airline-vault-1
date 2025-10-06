@@ -1,0 +1,7 @@
+config {
+  type: "assertion"
+}
+
+SELECT COUNT(*) = 0 AS assertion_failed
+FROM `raw_vault.passenger_satellite`
+

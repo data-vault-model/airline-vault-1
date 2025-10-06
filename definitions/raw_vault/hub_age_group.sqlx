@@ -1,0 +1,14 @@
+config {
+  type: "table",
+  schema: "raw_vault",
+  tags: ["hub", "raw_vault"],
+  description: "Hub for Age Group"
+}
+
+-- Lineage: hub_age_group derived from stg_age_details
+
+SELECT
+  MD5(CONCAT(AgeGroupID)) AS HK_AgeGroupID,
+  AgeGroupID,
+  CURRENT_TIMESTAMP() AS LoadDateTime
+FROM `raw_vault.stg_age_details`

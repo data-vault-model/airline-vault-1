@@ -1,0 +1,16 @@
+config {
+  type: "table",
+  schema: "raw_vault",
+  tags: ["staging", "raw_vault"],
+  description: "Staging for passenger details"
+}
+
+SELECT
+  PassengerID,
+  FirstName,
+  LastName,
+  DOB,
+  Email,
+  CreatedDateTime,
+  LastupdateDateTime
+FROM `gcp_hackathon.airindia_passenger_dtls`

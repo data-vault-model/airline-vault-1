@@ -1,0 +1,17 @@
+config {
+  type: "table",
+  schema: "raw_vault",
+  tags: ["link", "raw_vault"],
+  description: "Link between Booking, Passenger, Flight, and Payment"
+}
+
+-- Lineage: link_booking_details derived from stg_booking_details
+
+SELECT
+  MD5(CONCAT(BookingID, PassengerID, FlightID, PaymentID)) AS LK_BookingDetails,
+  MD5(CONCAT(BookingID)) AS HK_BookingID,
+  MD5(CONCAT(PassengerID)) AS HK_PassengerID,
+  MD5(CONCAT(FlightID)) AS HK_FlightID,
+  MD5(CONCAT(PaymentID)) AS HK_PaymentID,
+  CURRENT_TIMESTAMP() AS LoadDateTime
+FROM `raw_vault.stg_booking_details`

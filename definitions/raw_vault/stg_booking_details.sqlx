@@ -1,0 +1,19 @@
+config {
+  type: "table",
+  schema: "raw_vault",
+  tags: ["staging", "raw_vault"],
+  description: "staging for booking details"
+}
+
+SELECT
+  BookingID,
+  FlightID,
+  PassengerID,
+  Status,
+  BookingDate,
+  SeatNumber,
+  SeatClass,
+  PaymentID,
+  CreatedDateTime,
+  LastupdateDateTime
+FROM `gcp_hackathon.airindia_booking_details`

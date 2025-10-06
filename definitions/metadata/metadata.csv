@@ -1,0 +1,15 @@
+Entity,ObjectType,BusinessKey,HashKey,SourceTable,Description
+Booking,Hub,BookingID,HK_BookingID,stg_booking_details,Hub for Booking entity
+Passenger,Hub,PassengerID,HK_PassengerID,stg_passenger_details,Hub for Passenger entity
+Flight,Hub,FlightID,HK_FlightID,stg_flight_details,Hub for Flight entity
+Payment,Hub,PaymentID,HK_PaymentID,stg_payment_details,Hub for Payment entity
+Airport,Hub,Airport_Code,HK_AirportCode,stg_airport_details,Hub for Airport entity
+AgeGroup,Hub,AgeGroupID,HK_AgeGroupID,stg_age_details,Hub for Age Group entity
+BookingDetails,Link,BookingID|PassengerID|FlightID|PaymentID,LK_BookingDetails,stg_booking_details,Link between Booking, Passenger, Flight, and Payment
+FlightAirport,Link,FlightID|OriginAirportCode|DestinationAirportCode,LK_FlightAirport,stg_flight_details,Link between Flight and Airports
+BookingDetailsSatellite,Satellite,BookingID,HK_BookingID,stg_booking_details,Satellite for Booking attributes
+PassengerDetailsSatellite,Satellite,PassengerID,HK_PassengerID,stg_passenger_details,Satellite for Passenger attributes
+FlightDetailsSatellite,Satellite,FlightID,HK_FlightID,stg_flight_details,Satellite for Flight attributes
+PaymentDetailsSatellite,Satellite,PaymentID,HK_PaymentID,stg_payment_details,Satellite for Payment attributes
+AirportDetailsSatellite,Satellite,Airport_Code,HK_AirportCode,stg_airport_details,Satellite for Airport attributes
+AgeGroupSatellite,Satellite,AgeGroupID,HK_AgeGroupID,stg_age_details,Satellite for Age Group attributes

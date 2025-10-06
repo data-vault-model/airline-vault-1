@@ -1,0 +1,12 @@
+config {
+  type: "table",
+  schema: "raw_vault",
+  tags: ["staging", "raw_vault"],
+  description: "Staging for age group details"
+}
+
+SELECT
+  AgeGroupID,
+  lowerLimit,
+  UpperLimit
+FROM `gcp_hackathon.airindia_age_details`

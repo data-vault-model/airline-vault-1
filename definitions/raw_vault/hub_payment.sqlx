@@ -1,0 +1,14 @@
+config {
+  type: "table",
+  schema: "raw_vault",
+  tags: ["hub", "raw_vault"],
+  description: "Hub for Payment"
+}
+
+-- Lineage: hub_payment derived from stg_payment_details
+
+SELECT
+  MD5(CONCAT(PaymentID)) AS HK_PaymentID,
+  PaymentID,
+  CURRENT_TIMESTAMP() AS LoadDateTime
+FROM `raw_vault.stg_payment_details`

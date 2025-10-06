@@ -1,0 +1,5 @@
+dataformCoreVersion: 3.0.0
+defaultLocation: US
+defaultDataset: raw_vault
+defaultAssertionDataset: raw_vault_assertions
+

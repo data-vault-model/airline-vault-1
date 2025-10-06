@@ -1,0 +1,14 @@
+config {
+  type: "table",
+  schema: "raw_vault",
+  tags: ["hub", "raw_vault"],
+  description: "Hub for Passenger"
+}
+
+-- Lineage: hub_passenger derived from stg_passenger_details
+
+SELECT
+  MD5(CONCAT(PassengerID)) AS HK_PassengerID,
+  PassengerID,
+  CURRENT_TIMESTAMP() AS LoadDateTime
+FROM `raw_vault.stg_passenger_details`

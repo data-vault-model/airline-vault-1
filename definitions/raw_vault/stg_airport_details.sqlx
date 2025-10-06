@@ -1,0 +1,11 @@
+config {
+  type: "table",
+  schema: "raw_vault",
+  tags: ["staging", "raw_vault"],
+  description: "Staging for airport details"
+}
+
+SELECT
+  Airport_Code,
+  Airport_Name
+FROM `gcp_hackathon.airindia_airport_details`

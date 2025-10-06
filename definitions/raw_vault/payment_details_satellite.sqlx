@@ -1,0 +1,21 @@
+config {
+  type: "table",
+  schema: "raw_vault",
+  tags: ["satellite", "raw_vault"],
+  description: "satellite for payment_satellite"
+}
+
+-- Lineage: payment_satellite derived from stg_payment_details
+
+SELECT
+  MD5(CONCAT(PaymentID)) AS HK_PaymentID,
+  PaymentMethod,
+  Amount,
+  Status,
+  MD5(
+    IFNULL(CAST(PaymentMethod AS STRING), '') ||
+    IFNULL(CAST(Amount AS STRING), '') ||
+    IFNULL(CAST(Status AS STRING), '')
+  ) AS HashDiff,
+  CURRENT_TIMESTAMP() AS TransactionDate
+FROM `raw_vault.stg_payment_details`

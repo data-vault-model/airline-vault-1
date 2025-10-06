@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "raw_vault",
+  tags: ["satellite", "raw_vault"],
+  description: "Satellite for Airport Details"
+}
+
+-- Lineage: airport_satellite derived from stg_airport_details
+
+SELECT
+  MD5(CONCAT(Airport_Code)) AS HK_AirportCode,
+  Airport_Name,
+  MD5(IFNULL(CAST(Airport_Name AS STRING), '')) AS HashDiff,
+  CURRENT_TIMESTAMP() AS CreatedDateTime
+FROM `raw_vault.stg_airport_details`

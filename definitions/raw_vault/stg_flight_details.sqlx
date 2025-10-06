@@ -1,0 +1,18 @@
+config {
+  type: "table",
+  schema: "raw_vault",
+  tags: ["staging", "raw_vault"],
+  description: "Staging for flight details"
+}
+
+SELECT
+  FlightID,
+  FlightNumber,
+  ArrivalDateTime,
+  ScheduledDepartureDateTime,
+  ActualDepartureDateTime,
+  OriginAirportCode,
+  DestinationAirportCode,
+  SeatCapacity,
+  AvailableSeats
+FROM `gcp_hackathon.airindia_flight_details`

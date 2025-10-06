@@ -1,0 +1,5 @@
+dataformCoreVersion: 3.0.33
+defaultProject: gcp_hackathon
+defaultLocation: US
+defaultDataset: dataform
+defaultAssertionDataset: dataform_assertions
